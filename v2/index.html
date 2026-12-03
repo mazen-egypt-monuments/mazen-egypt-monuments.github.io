@@ -242,7 +242,7 @@ function draw(){const lab=i=>i==0?U().all:(L=='ar'?eraKeys[i-1]:TR[L][D0.find(x=
   $('grid').innerHTML=grp.map(g=>`<section class="era"><div class="eh"><h2>${esc(g.e)}</h2><span class="ln"></span><em>${g.items.length}</em></div><div class="egrid">${g.items.map(m=>card(m,n++,idx.get(m.id))).join('')}</div></section>`).join('')}
  reveal()}
 const reveal=()=>{const cs=document.querySelectorAll('.card:not(.in)');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){cs.forEach(c=>c.classList.add('in'));return}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});cs.forEach(c=>io.observe(c))};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});cs.forEach(c=>io.observe(c));setTimeout(()=>{const r=innerHeight*1.1;cs.forEach(c=>{if(c.getBoundingClientRect().top<r)c.classList.add('in')})},700)};
 addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
 $('langs').onclick=e=>{const b=e.target.closest('.lg');if(b)setLang(b.dataset.l)};
 $('pills').onclick=e=>{const b=e.target.closest('.pill');if(b){curEra=+b.dataset.e;draw()}};
